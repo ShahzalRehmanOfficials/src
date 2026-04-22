@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shahzal Secure Downloads</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: url('https://shahzal.org/img/shapes/wavy-shape1.png') no-repeat center center fixed;
+    background-size: cover;
+    margin:0; padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:#fff;
+    overflow:hidden;
+    flex-direction:column;
+}
+
+#shahzal {
+    display:none;
+    width:80%;
+    max-width:700px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    overflow:auto;
+    max-height:80vh;
+}
+
+button, .skill-box a {
+    display:inline-block;
+    padding:15px 30px;
+    margin:10px;
+    background-color:#007bff;
+    color:#fff;
+    text-decoration:none;
+    border-radius:25px;
+    transition:0.3s;
+    font-size:16px;
+}
+button:hover, .skill-box a:hover {background-color:#0056b3; transform:scale(1.05);}
+.skill-box i {margin-right:8px;}
+</style>
+</head>
+<body>
+
+<div id="shahzal">
+    <h2 id="welcomeText">Welcome!</h2>
+    <div id="filesSection" class="skill-box">
+        <a href="#" onclick="downloadFiles()" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Download Ur Files Sir..</a>
+    </div>
+    <button onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+</div>
+
+<script>
+const clientId = "06ba086d-2433-47a5-b9b7-dd3196ce7cd4";
+const redirectUri = "https://shahzal.org/excel.html"; 
+const authority = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize";
+const logoutUri = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=https://shahzal.org";
+
+// Automatically redirect to Microsoft login if not logged in
+function login() {
+    const scope = "user.read";
+    const loginUrl = `${authority}?client_id=${clientId}&response_type=token&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${scope}`;
+    window.location.href = loginUrl;
+}
+
+function signOut() {
+    localStorage.removeItem("ms_token");
+    window.location.href = logoutUri;
+}
+
+// Show the glass block
+function showShahzal() {
+    document.getElementById("shahzal").style.display = "block";
+    document.getElementById("filesSection").style.display = "block";
+    document.getElementById("welcomeText").innerText = "Welcome, Microsoft User! You may download files below.";
+}
+
+// Trigger multiple file downloads
+function downloadFiles() {
+    const urls = [
+        "https://shahzal.org/excel/Book1.xlsx",
+        "https://shahzal.org/excel/Book2.xlsx",
+        "https://shahzal.org/excel/Book3.xlsx",
+        "https://shahzal.org/excel/Book4.xlsx",
+        "https://shahzal.org/excel/Book5.xlsx",
+        "https://shahzal.org/excel/Book6.xlsx",
+        "https://shahzal.org/excel/Book7.xlsx",
+        "https://shahzal.org/excel/Book8.xlsx",
+        "https://shahzal.org/excel/Book9.xlsx",
+        "https://shahzal.org/excel/Book10.xlsx",
+        "https://shahzal.org/excel/Book11.xlsx"
+    ];
+    urls.forEach(url => {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = url.split('/').pop();
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    });
+}
+
+// Check login state
+window.onload = function() {
+    const hash = window.location.hash;
+    if(hash.includes("access_token")) {
+        localStorage.setItem("ms_token", hash);
+        showShahzal();
+    } else if(localStorage.getItem("ms_token")) {
+        showShahzal();
+    } else {
+        login();
+    }
+}
+</script>
+
+</body>
+</html>
